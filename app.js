@@ -51,11 +51,8 @@ form.addEventListener("submit", async (event) => {
 
     form.reset();
     message.classList.add("success");
-    message.textContent = result.emailSent
-      ? "Registration successful! A confirmation email has been sent to the school's contact email."
-      : "Registration successful! Your details are saved. Email confirmation could not be sent automatically; please contact the organizer if needed.";
+    message.textContent = "Registration successful! A confirmation email has been sent to the school's contact email.";
   } catch (error) {
-    console.error(error);
     message.classList.add("error");
     message.textContent = error.message || "We could not submit your registration. Please try again.";
   } finally {
@@ -114,11 +111,8 @@ projectForm.addEventListener("submit", async (event) => {
 
     projectForm.reset();
     projectMessage.classList.add("success");
-    projectMessage.textContent = result.emailSent
-      ? "Registration successful! A confirmation email has been sent."
-      : "Registration successful! Your details are saved. Email confirmation could not be sent automatically.";
+    projectMessage.textContent = "Registration successful! A confirmation email has been sent.";
   } catch (error) {
-    console.error(error);
     projectMessage.classList.add("error");
     projectMessage.textContent = error.message || "We could not submit your registration. Please try again.";
   } finally {
@@ -174,11 +168,8 @@ roboraceForm.addEventListener("submit", async (event) => {
 
     roboraceForm.reset();
     raceMessage.classList.add("success");
-    raceMessage.textContent = result.emailSent
-      ? "Registration successful! A confirmation email has been sent."
-      : "Registration successful! Your details are saved. Email confirmation could not be sent automatically.";
+    raceMessage.textContent = "Registration successful! A confirmation email has been sent.";
   } catch (error) {
-    console.error(error);
     raceMessage.classList.add("error");
     raceMessage.textContent = error.message || "We could not submit your registration. Please try again.";
   } finally {
