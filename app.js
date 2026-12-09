@@ -45,7 +45,8 @@ form.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    const result = await response.json();
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
 
     form.reset();
@@ -107,7 +108,8 @@ projectForm.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    const result = await response.json();
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
 
     projectForm.reset();
@@ -122,5 +124,65 @@ projectForm.addEventListener("submit", async (event) => {
   } finally {
     projectSubmitButton.disabled = false;
     projectSubmitButton.innerHTML = 'Submit project registration <span>↗</span>';
+  }
+});
+
+// Robo Race Registration
+const roboraceForm = document.getElementById("roboraceForm");
+const raceMessage = document.getElementById("raceFormMessage");
+const raceSubmitButton = document.getElementById("raceSubmitButton");
+
+roboraceForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  raceMessage.className = "form-message";
+  raceMessage.textContent = "";
+
+  const data = new FormData(roboraceForm);
+  const payload = {
+    race_team_name: data.get("race_team_name").trim(),
+    race_robot_name: data.get("race_robot_name").trim(),
+    race_contact_phone: data.get("race_contact_phone").trim(),
+    race_contact_email: data.get("race_contact_email").trim().toLowerCase(),
+    race_institution: data.get("race_institution").trim(),
+    race_member1_name: data.get("race_member1_name").trim(),
+    race_member1_class: data.get("race_member1_class").trim(),
+    race_member2_name: data.get("race_member2_name").trim(),
+    race_member2_class: data.get("race_member2_class").trim(),
+    race_member3_name: data.get("race_member3_name").trim(),
+    race_member3_class: data.get("race_member3_class").trim(),
+  };
+
+  const required = ["race_team_name","race_robot_name","race_contact_phone","race_contact_email","race_institution","race_member1_name","race_member1_class"];
+  if (required.some(k => !payload[k])) {
+    raceMessage.classList.add("error");
+    raceMessage.textContent = "Please complete all required fields.";
+    return;
+  }
+
+  raceSubmitButton.disabled = true;
+  raceSubmitButton.textContent = "Submitting registration…";
+
+  try {
+    const response = await fetch("/api/roborace_register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
+
+    roboraceForm.reset();
+    raceMessage.classList.add("success");
+    raceMessage.textContent = result.emailSent
+      ? "Registration successful! A confirmation email has been sent."
+      : "Registration successful! Your details are saved. Email confirmation could not be sent automatically.";
+  } catch (error) {
+    console.error(error);
+    raceMessage.classList.add("error");
+    raceMessage.textContent = error.message || "We could not submit your registration. Please try again.";
+  } finally {
+    raceSubmitButton.disabled = false;
+    raceSubmitButton.innerHTML = 'Submit race registration <span>↗</span>';
   }
 });

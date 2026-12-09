@@ -6,6 +6,7 @@ const dashboardView = document.getElementById("dashboardView");
 const loginMessage = document.getElementById("loginMessage");
 let workshopData = [];
 let projectData = [];
+let raceData = [];
 
 if (!client) loginMessage.textContent = "Set your Supabase URL and anon key in config.js first.";
 
@@ -37,7 +38,7 @@ async function showDashboard() {
 }
 
 async function loadAll() {
-  await Promise.all([loadWorkshop(), loadProject()]);
+  await Promise.all([loadWorkshop(), loadProject(), loadRace()]);
 }
 
 async function loadWorkshop() {
@@ -67,6 +68,20 @@ async function loadProject() {
   projectData = data || [];
   document.getElementById("projectCount").textContent = projectData.length;
   renderProject();
+}
+
+async function loadRace() {
+  const tbody = document.getElementById("raceRows");
+  tbody.innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+  const { data, error } = await client.from("roborace_registrations").select("*").order("created_at", { ascending: false });
+  if (error) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">Could not load registrations.</td></tr>';
+    document.getElementById("raceMessage").textContent = error.message;
+    return;
+  }
+  raceData = data || [];
+  document.getElementById("raceCount").textContent = raceData.length;
+  renderRace();
 }
 
 function esc(value) {
@@ -109,23 +124,58 @@ function renderProject() {
   }).join("");
 }
 
+function renderRace() {
+  const q = document.getElementById("searchRace").value.toLowerCase().trim();
+  const filtered = raceData.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+  const tbody = document.getElementById("raceRows");
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">No registrations found.</td></tr>'; return; }
+  tbody.innerHTML = filtered.map(r => {
+    const members = [
+      r.race_member1_name && `${esc(r.race_member1_name)} (${esc(r.race_member1_class)})`,
+      r.race_member2_name && `${esc(r.race_member2_name)} (${esc(r.race_member2_class)})`,
+      r.race_member3_name && `${esc(r.race_member3_name)} (${esc(r.race_member3_class)})`
+    ].filter(Boolean).join("<br>");
+    return `<tr>
+      <td>${esc(new Date(r.created_at).toLocaleDateString())}</td>
+      <td><b>${esc(r.race_team_name)}</b><br><span style="color:#718098">Robot: ${esc(r.race_robot_name)}</span></td>
+      <td>${esc(r.race_institution)}</td>
+      <td>${esc(r.race_contact_phone)}<br>${esc(r.race_contact_email)}</td>
+      <td>${members}</td>
+    </tr>`;
+  }).join("");
+}
+
 // Tabs
 document.getElementById("tabWorkshop").addEventListener("click", () => {
   document.getElementById("tabWorkshop").classList.add("active");
   document.getElementById("tabProject").classList.remove("active");
+  document.getElementById("tabRace").classList.remove("active");
   document.getElementById("panelWorkshop").hidden = false;
   document.getElementById("panelProject").hidden = true;
+  document.getElementById("panelRace").hidden = true;
 });
 document.getElementById("tabProject").addEventListener("click", () => {
   document.getElementById("tabProject").classList.add("active");
   document.getElementById("tabWorkshop").classList.remove("active");
+  document.getElementById("tabRace").classList.remove("active");
   document.getElementById("panelProject").hidden = false;
   document.getElementById("panelWorkshop").hidden = true;
+  document.getElementById("panelRace").hidden = true;
+});
+document.getElementById("tabRace").addEventListener("click", () => {
+  document.getElementById("tabRace").classList.add("active");
+  document.getElementById("tabWorkshop").classList.remove("active");
+  document.getElementById("tabProject").classList.remove("active");
+  document.getElementById("panelRace").hidden = false;
+  document.getElementById("panelWorkshop").hidden = true;
+  document.getElementById("panelProject").hidden = true;
 });
 
 // Search
 document.getElementById("searchWorkshop").addEventListener("input", renderWorkshop);
 document.getElementById("searchProject").addEventListener("input", renderProject);
+
+document.getElementById("searchRace").addEventListener("input", renderRace);
 
 // Refresh
 document.getElementById("refreshBtn").addEventListener("click", loadAll);
@@ -157,6 +207,12 @@ document.getElementById("csvProject").addEventListener("click", () => {
   downloadCSV(projectData,
     ["created_at","institution","project_title","project_description","contact_person","contact_phone","contact_email","member1_name","member1_class","member2_name","member2_class","member3_name","member3_class","member4_name","member4_class"],
     "mpi-robofest-projects.csv");
+});
+
+document.getElementById("csvRace").addEventListener("click", () => {
+  downloadCSV(raceData,
+    ["created_at","race_team_name","race_robot_name","race_institution","race_contact_phone","race_contact_email","race_member1_name","race_member1_class","race_member2_name","race_member2_class","race_member3_name","race_member3_class"],
+    "mpi-robofest-roborace.csv");
 });
 
 (async () => {

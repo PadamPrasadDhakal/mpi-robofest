@@ -36,6 +36,22 @@ create table if not exists public.project_registrations (
   member4_class text
 );
 
+create table if not exists public.roborace_registrations (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  race_team_name text not null,
+  race_robot_name text not null,
+  race_contact_phone text not null,
+  race_contact_email text not null,
+  race_institution text not null,
+  race_member1_name text not null,
+  race_member1_class text not null,
+  race_member2_name text,
+  race_member2_class text,
+  race_member3_name text,
+  race_member3_class text
+);
+
 create table if not exists public.registrations_admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -69,6 +85,19 @@ alter table public.project_registrations enable row level security;
 drop policy if exists "Admins can read project registrations" on public.project_registrations;
 create policy "Admins can read project registrations"
 on public.project_registrations for select
+to authenticated
+using (
+  exists (
+    select 1 from public.registrations_admins a
+    where a.user_id = (select auth.uid())
+  )
+);
+
+alter table public.roborace_registrations enable row level security;
+
+drop policy if exists "Admins can read roborace registrations" on public.roborace_registrations;
+create policy "Admins can read roborace registrations"
+on public.roborace_registrations for select
 to authenticated
 using (
   exists (
