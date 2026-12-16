@@ -51,7 +51,7 @@ form.addEventListener("submit", async (event) => {
 
     form.reset();
     message.classList.add("success");
-    message.textContent = "Registration successful! A confirmation email has been sent to the school's contact email.";
+    message.textContent = "Registration successful! We look forward to seeing you at MPI Expo 2026.";
   } catch (error) {
     message.classList.add("error");
     message.textContent = error.message || "We could not submit your registration. Please try again.";
@@ -111,7 +111,7 @@ projectForm.addEventListener("submit", async (event) => {
 
     projectForm.reset();
     projectMessage.classList.add("success");
-    projectMessage.textContent = "Registration successful! A confirmation email has been sent.";
+    projectMessage.textContent = "Registration successful! We look forward to seeing your project at MPI Expo 2026.";
   } catch (error) {
     projectMessage.classList.add("error");
     projectMessage.textContent = error.message || "We could not submit your registration. Please try again.";
@@ -168,7 +168,7 @@ roboraceForm.addEventListener("submit", async (event) => {
 
     roboraceForm.reset();
     raceMessage.classList.add("success");
-    raceMessage.textContent = "Registration successful! A confirmation email has been sent.";
+    raceMessage.textContent = "Registration successful! Get your robot ready for MPI Expo 2026.";
   } catch (error) {
     raceMessage.classList.add("error");
     raceMessage.textContent = error.message || "We could not submit your registration. Please try again.";
