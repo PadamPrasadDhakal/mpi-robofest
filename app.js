@@ -10,8 +10,54 @@ document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("c
   document.getElementById("mainNav").classList.remove("open");
 }));
 
+// Workshop deadline: 20 December 2026, 11:59 PM (Nepal time)
+const WORKSHOP_DEADLINE = new Date("2026-12-20T23:59:00+05:45");
+// Project & Robo Race deadline: 29 December 2026, 8:00 PM (Nepal time)
+const EXPO_DEADLINE = new Date("2026-12-29T20:00:00+05:45");
+
+function closedBanner(msg) {
+  const div = document.createElement("div");
+  div.style.cssText = "background:#fff2f2;border:1px solid #f5c6c6;border-radius:8px;padding:18px 22px;text-align:center;margin-top:10px";
+  div.innerHTML = `<p style="margin:0;font-size:14px;font-weight:700;color:#b33c30">🔒 Registration Closed</p><p style="margin:6px 0 0;font-size:12px;color:#7a3030">${msg}</p>`;
+  return div;
+}
+
+function disableForm(formEl, submitBtn, msgEl, bannerMsg) {
+  formEl.querySelectorAll("input, textarea, button, select").forEach(el => {
+    el.disabled = true;
+    el.style.opacity = "0.5";
+    el.style.cursor = "not-allowed";
+  });
+  submitBtn.style.display = "none";
+  msgEl.parentNode.insertBefore(closedBanner(bannerMsg), msgEl);
+}
+
+// Check and close workshop form if past deadline
+if (new Date() > WORKSHOP_DEADLINE) {
+  disableForm(form, submitButton, message,
+    "Workshop registration closed on 20 December 2024 at 11:59 PM. Thank you for your interest!");
+}
+
+// Check and close project & robo race forms if past deadline
+const projectForm = document.getElementById("projectForm");
+const projectMessage = document.getElementById("projectFormMessage");
+const projectSubmitButton = document.getElementById("projectSubmitButton");
+const roboraceForm = document.getElementById("roboraceForm");
+const raceMessage = document.getElementById("raceFormMessage");
+const raceSubmitButton = document.getElementById("raceSubmitButton");
+
+if (new Date() > EXPO_DEADLINE) {
+  disableForm(projectForm, projectSubmitButton, projectMessage,
+    "Project Exhibition registration closed on 29 December 2024 at 8:00 PM. Thank you for your interest!");
+  disableForm(roboraceForm, raceSubmitButton, raceMessage,
+    "Robo Race registration closed on 29 December 2024 at 8:00 PM. Thank you for your interest!");
+}
+
+// Workshop form submit
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (new Date() > WORKSHOP_DEADLINE) return;
+
   message.className = "form-message";
   message.textContent = "";
 
@@ -30,7 +76,7 @@ form.addEventListener("submit", async (event) => {
     female_student_address: data.get("female_address").trim()
   };
 
-  if (Object.values(payload).some(value => !value)) {
+  if (Object.values(payload).some(v => !v)) {
     message.classList.add("error");
     message.textContent = "Please complete all required fields.";
     return;
@@ -48,7 +94,6 @@ form.addEventListener("submit", async (event) => {
     let result = {};
     try { result = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
-
     form.reset();
     message.classList.add("success");
     message.textContent = "Registration successful! We look forward to seeing you at MPI Expo 2026.";
@@ -61,13 +106,11 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// Project Exhibition Registration
-const projectForm = document.getElementById("projectForm");
-const projectMessage = document.getElementById("projectFormMessage");
-const projectSubmitButton = document.getElementById("projectSubmitButton");
-
+// Project Exhibition form submit
 projectForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (new Date() > EXPO_DEADLINE) return;
+
   projectMessage.className = "form-message";
   projectMessage.textContent = "";
 
@@ -108,7 +151,6 @@ projectForm.addEventListener("submit", async (event) => {
     let result = {};
     try { result = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
-
     projectForm.reset();
     projectMessage.classList.add("success");
     projectMessage.textContent = "Registration successful! We look forward to seeing your project at MPI Expo 2026.";
@@ -121,13 +163,11 @@ projectForm.addEventListener("submit", async (event) => {
   }
 });
 
-// Robo Race Registration
-const roboraceForm = document.getElementById("roboraceForm");
-const raceMessage = document.getElementById("raceFormMessage");
-const raceSubmitButton = document.getElementById("raceSubmitButton");
-
+// Robo Race form submit
 roboraceForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (new Date() > EXPO_DEADLINE) return;
+
   raceMessage.className = "form-message";
   raceMessage.textContent = "";
 
@@ -165,7 +205,6 @@ roboraceForm.addEventListener("submit", async (event) => {
     let result = {};
     try { result = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
-
     roboraceForm.reset();
     raceMessage.classList.add("success");
     raceMessage.textContent = "Registration successful! Get your robot ready for MPI Expo 2026.";
