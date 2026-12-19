@@ -11,7 +11,7 @@ document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("c
 }));
 
 // Workshop deadline: 20 December 2026, 11:59 PM (Nepal time)
-const WORKSHOP_DEADLINE = new Date("2026-12-20T23:59:00+05:45");
+const WORKSHOP_DEADLINE = new Date("2026-12-21T23:59:00+05:45");
 // Project & Robo Race deadline: 29 December 2026, 8:00 PM (Nepal time)
 const EXPO_DEADLINE = new Date("2026-12-29T20:00:00+05:45");
 
