@@ -10,35 +10,6 @@ document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("c
   document.getElementById("mainNav").classList.remove("open");
 }));
 
-// Workshop deadline: 20 December 2026, 11:59 PM (Nepal time)
-const WORKSHOP_DEADLINE = new Date("2026-12-21T23:59:00+05:45");
-// Project & Robo Race deadline: 29 December 2026, 8:00 PM (Nepal time)
-const EXPO_DEADLINE = new Date("2026-12-29T20:00:00+05:45");
-
-function closedBanner(msg) {
-  const div = document.createElement("div");
-  div.style.cssText = "background:#fff2f2;border:1px solid #f5c6c6;border-radius:8px;padding:18px 22px;text-align:center;margin-top:10px";
-  div.innerHTML = `<p style="margin:0;font-size:14px;font-weight:700;color:#b33c30">🔒 Registration Closed</p><p style="margin:6px 0 0;font-size:12px;color:#7a3030">${msg}</p>`;
-  return div;
-}
-
-function disableForm(formEl, submitBtn, msgEl, bannerMsg) {
-  formEl.querySelectorAll("input, textarea, button, select").forEach(el => {
-    el.disabled = true;
-    el.style.opacity = "0.5";
-    el.style.cursor = "not-allowed";
-  });
-  submitBtn.style.display = "none";
-  msgEl.parentNode.insertBefore(closedBanner(bannerMsg), msgEl);
-}
-
-// Check and close workshop form if past deadline
-if (new Date() > WORKSHOP_DEADLINE) {
-  disableForm(form, submitButton, message,
-    "Workshop registration closed on 20 December 2024 at 11:59 PM. Thank you for your interest!");
-}
-
-// Check and close project & robo race forms if past deadline
 const projectForm = document.getElementById("projectForm");
 const projectMessage = document.getElementById("projectFormMessage");
 const projectSubmitButton = document.getElementById("projectSubmitButton");
@@ -46,18 +17,9 @@ const roboraceForm = document.getElementById("roboraceForm");
 const raceMessage = document.getElementById("raceFormMessage");
 const raceSubmitButton = document.getElementById("raceSubmitButton");
 
-if (new Date() > EXPO_DEADLINE) {
-  disableForm(projectForm, projectSubmitButton, projectMessage,
-    "Project Exhibition registration closed on 29 December 2024 at 8:00 PM. Thank you for your interest!");
-  disableForm(roboraceForm, raceSubmitButton, raceMessage,
-    "Robo Race registration closed on 29 December 2024 at 8:00 PM. Thank you for your interest!");
-}
-
 // Workshop form submit
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (new Date() > WORKSHOP_DEADLINE) return;
-
   message.className = "form-message";
   message.textContent = "";
 
@@ -109,8 +71,6 @@ form.addEventListener("submit", async (event) => {
 // Project Exhibition form submit
 projectForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (new Date() > EXPO_DEADLINE) return;
-
   projectMessage.className = "form-message";
   projectMessage.textContent = "";
 
@@ -166,8 +126,6 @@ projectForm.addEventListener("submit", async (event) => {
 // Robo Race form submit
 roboraceForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (new Date() > EXPO_DEADLINE) return;
-
   raceMessage.className = "form-message";
   raceMessage.textContent = "";
 
