@@ -107,3 +107,24 @@ using (
 );
 
 -- Do not create public UPDATE or DELETE policies for either table.
+
+-- Feedback table
+create table if not exists public.feedbacks (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  school_name text not null,
+  feedback text
+);
+
+alter table public.feedbacks enable row level security;
+
+drop policy if exists "Admins can read feedbacks" on public.feedbacks;
+create policy "Admins can read feedbacks"
+on public.feedbacks for select
+to authenticated
+using (
+  exists (
+    select 1 from public.registrations_admins a
+    where a.user_id = (select auth.uid())
+  )
+);

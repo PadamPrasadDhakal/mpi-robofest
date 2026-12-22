@@ -7,6 +7,7 @@ const loginMessage = document.getElementById("loginMessage");
 let workshopData = [];
 let projectData = [];
 let raceData = [];
+let feedbackData = [];
 
 if (!client) loginMessage.textContent = "Set your Supabase URL and anon key in config.js first.";
 
@@ -38,7 +39,7 @@ async function showDashboard() {
 }
 
 async function loadAll() {
-  await Promise.all([loadWorkshop(), loadProject(), loadRace()]);
+  await Promise.all([loadWorkshop(), loadProject(), loadRace(), loadFeedback()]);
 }
 
 async function loadWorkshop() {
@@ -145,37 +146,63 @@ function renderRace() {
   }).join("");
 }
 
+async function loadFeedback() {
+  const tbody = document.getElementById("feedbackRows");
+  tbody.innerHTML = '<tr><td colspan="3" class="empty">Loading…</td></tr>';
+  const { data, error } = await client.from("feedbacks").select("*").order("created_at", { ascending: false });
+  if (error) {
+    tbody.innerHTML = '<tr><td colspan="3" class="empty">Could not load feedbacks.</td></tr>';
+    document.getElementById("feedbackMessage").textContent = error.message;
+    return;
+  }
+  feedbackData = data || [];
+  document.getElementById("feedbackCount").textContent = feedbackData.length;
+  renderFeedback();
+}
+
+function renderFeedback() {
+  const q = document.getElementById("searchFeedback").value.toLowerCase().trim();
+  const filtered = feedbackData.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+  const tbody = document.getElementById("feedbackRows");
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="3" class="empty">No feedback found.</td></tr>'; return; }
+  tbody.innerHTML = filtered.map(r => `<tr>
+    <td>${esc(new Date(r.created_at).toLocaleDateString())}</td>
+    <td><b>${esc(r.school_name)}</b></td>
+    <td style="white-space:pre-wrap;max-width:520px">${esc(r.feedback || "—")}</td>
+  </tr>`).join("");
+}
+
 // Tabs
+document.getElementById("tabFeedback").addEventListener("click", () => {
+  ["tabWorkshop","tabProject","tabRace","tabFeedback"].forEach(id => document.getElementById(id).classList.remove("active"));
+  ["panelWorkshop","panelProject","panelRace","panelFeedback"].forEach(id => document.getElementById(id).hidden = true);
+  document.getElementById("tabFeedback").classList.add("active");
+  document.getElementById("panelFeedback").hidden = false;
+});
 document.getElementById("tabWorkshop").addEventListener("click", () => {
+  ["tabWorkshop","tabProject","tabRace","tabFeedback"].forEach(id => document.getElementById(id).classList.remove("active"));
+  ["panelWorkshop","panelProject","panelRace","panelFeedback"].forEach(id => document.getElementById(id).hidden = true);
   document.getElementById("tabWorkshop").classList.add("active");
-  document.getElementById("tabProject").classList.remove("active");
-  document.getElementById("tabRace").classList.remove("active");
   document.getElementById("panelWorkshop").hidden = false;
-  document.getElementById("panelProject").hidden = true;
-  document.getElementById("panelRace").hidden = true;
 });
 document.getElementById("tabProject").addEventListener("click", () => {
+  ["tabWorkshop","tabProject","tabRace","tabFeedback"].forEach(id => document.getElementById(id).classList.remove("active"));
+  ["panelWorkshop","panelProject","panelRace","panelFeedback"].forEach(id => document.getElementById(id).hidden = true);
   document.getElementById("tabProject").classList.add("active");
-  document.getElementById("tabWorkshop").classList.remove("active");
-  document.getElementById("tabRace").classList.remove("active");
   document.getElementById("panelProject").hidden = false;
-  document.getElementById("panelWorkshop").hidden = true;
-  document.getElementById("panelRace").hidden = true;
 });
 document.getElementById("tabRace").addEventListener("click", () => {
+  ["tabWorkshop","tabProject","tabRace","tabFeedback"].forEach(id => document.getElementById(id).classList.remove("active"));
+  ["panelWorkshop","panelProject","panelRace","panelFeedback"].forEach(id => document.getElementById(id).hidden = true);
   document.getElementById("tabRace").classList.add("active");
-  document.getElementById("tabWorkshop").classList.remove("active");
-  document.getElementById("tabProject").classList.remove("active");
   document.getElementById("panelRace").hidden = false;
-  document.getElementById("panelWorkshop").hidden = true;
-  document.getElementById("panelProject").hidden = true;
 });
 
 // Search
 document.getElementById("searchWorkshop").addEventListener("input", renderWorkshop);
 document.getElementById("searchProject").addEventListener("input", renderProject);
-
 document.getElementById("searchRace").addEventListener("input", renderRace);
+document.getElementById("searchFeedback").addEventListener("input", renderFeedback);
 
 // Refresh
 document.getElementById("refreshBtn").addEventListener("click", loadAll);
@@ -213,6 +240,10 @@ document.getElementById("csvRace").addEventListener("click", () => {
   downloadCSV(raceData,
     ["created_at","race_team_name","race_robot_name","race_institution","race_contact_phone","race_contact_email","race_member1_name","race_member1_class","race_member2_name","race_member2_class","race_member3_name","race_member3_class"],
     "mpi-robofest-roborace.csv");
+});
+
+document.getElementById("csvFeedback").addEventListener("click", () => {
+  downloadCSV(feedbackData, ["created_at","school_name","feedback"], "mpi-expo-feedback.csv");
 });
 
 (async () => {

@@ -24,11 +24,13 @@
         <div><b id="projectCount">0</b><span>Project registrations</span></div>
         <div><b id="raceCount">0</b><span>Robo Race registrations</span></div>
         <div><b id="studentCount">0</b><span>Workshop students</span></div>
+        <div><b id="feedbackCount">0</b><span>Feedbacks</span></div>
       </div>
       <div class="tab-bar">
         <button class="tab-btn active" id="tabWorkshop">🔧 Workshop</button>
         <button class="tab-btn" id="tabProject">🏆 Project Exhibition</button>
         <button class="tab-btn" id="tabRace">🏁 Robo Race</button>
+        <button class="tab-btn" id="tabFeedback">💬 Feedback</button>
       </div>
       <div class="admin-card" id="panelWorkshop">
         <div class="toolbar"><input id="searchWorkshop" placeholder="Search school, contact or student…"><button class="admin-button" id="csvWorkshop">Download CSV ↓</button></div>
@@ -39,6 +41,11 @@
         <div class="toolbar"><input id="searchProject" placeholder="Search project, team or institution…"><button class="admin-button" id="csvProject">Download CSV ↓</button></div>
         <div class="table-wrap"><table><thead><tr><th>DATE</th><th>INSTITUTION</th><th>PROJECT</th><th>CONTACT</th><th>TEAM MEMBERS</th></tr></thead><tbody id="projectRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
         <p id="projectMessage" class="admin-message"></p>
+      </div>
+      <div class="admin-card" id="panelFeedback" hidden>
+        <div class="toolbar"><input id="searchFeedback" placeholder="Search school or feedback…"><button class="admin-button" id="csvFeedback">Download CSV ↓</button></div>
+        <div class="table-wrap"><table><thead><tr><th>DATE</th><th>SCHOOL / INSTITUTION</th><th>FEEDBACK</th></tr></thead><tbody id="feedbackRows"><tr><td colspan="3" class="empty">Loading…</td></tr></tbody></table></div>
+        <p id="feedbackMessage" class="admin-message"></p>
       </div>
       <div class="admin-card" id="panelRace" hidden>
         <div class="toolbar"><input id="searchRace" placeholder="Search team, robot or institution…"><button class="admin-button" id="csvRace">Download CSV ↓</button></div>

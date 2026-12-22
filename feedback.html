@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b78">
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>Feedback | MPI Expo 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .feedback-page{min-height:100vh;background:#f1f5fa;display:flex;flex-direction:column}
+    .feedback-hero{background:#102f60;color:#fff;padding:60px 9% 50px;text-align:center}
+    .feedback-hero .section-kicker{justify-content:center;margin-bottom:14px;color:#ffd13a}
+    .feedback-hero h1{font:700 clamp(32px,5vw,52px)/1.1 "Space Grotesk";letter-spacing:-2px;margin:0 0 12px}
+    .feedback-hero h1 span{color:#ffcc2e}
+    .feedback-hero p{color:#c6d4e8;font-size:14px;line-height:1.8;max-width:480px;margin:0 auto}
+    .feedback-wrap{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:60px 9%}
+    .feedback-card{background:#fff;border:1px solid #e3e9f1;border-radius:13px;box-shadow:0 18px 60px #17365f0c;width:100%;max-width:620px;padding:42px 46px}
+    .feedback-card .form-title{margin-bottom:24px}
+    .fb-label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;color:#455875;margin-bottom:18px}
+    .fb-label input{width:100%;height:43px;border:1px solid #dce3ed;border-radius:6px;padding:0 12px;font:400 12px "DM Sans";color:#18365f;outline:none;background:#fcfdff}
+    .fb-label input:focus{border-color:#e9a323;box-shadow:0 0 0 3px #f9c92822}
+    .fb-label input::placeholder{color:#a4afbf}
+    .fb-label textarea{width:100%;border:1px solid #dce3ed;border-radius:6px;padding:12px;font:400 13px "DM Sans";color:#18365f;outline:none;resize:vertical;line-height:1.7;background:#fcfdff}
+    .fb-label textarea:focus{border-color:#e9a323;box-shadow:0 0 0 3px #f9c92822}
+    .fb-label textarea::placeholder{color:#a4afbf}
+    .fb-label small{font-weight:400;color:#8592a5;font-size:10px}
+    .fb-optional{font-size:10px;font-weight:500;color:#a4afbf;margin-left:4px}
+    @media(max-width:600px){.feedback-card{padding:28px 20px}.feedback-wrap{padding:40px 6%}}
+  </style>
+</head>
+<body>
+  <div class="announcement">MECHINAGAR POLYTECHNIC INSTITUTE PRESENTS <span>MPI EXPO 2026</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MPI Expo home">
+      <img src="mpiexpologo.png" alt="MPI Expo Logo" class="brand-logo">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#program">Program</a>
+      <a href="index.html#venue">Venue</a>
+      <a class="nav-cta" href="index.html#register">Register ↗</a>
+    </nav>
+  </header>
+
+  <div class="feedback-page">
+    <div class="feedback-hero">
+      <div class="section-kicker" style="display:flex;align-items:center;gap:9px;justify-content:center">✦ SHARE YOUR EXPERIENCE</div>
+      <h1>Your feedback<br><span>matters to us.</span></h1>
+      <p>Tell us about your experience at MPI Expo 2026. Your thoughts help us make future events even better.</p>
+    </div>
+
+    <div class="feedback-wrap">
+      <div class="feedback-card">
+        <div class="form-title">
+          <div><span style="font-size:9px;font-weight:800;letter-spacing:1.5px;color:#e58d1d">MPI EXPO 2026 FEEDBACK</span><h3 style="font:700 22px 'Space Grotesk';margin:7px 0 0">Share your experience</h3></div>
+        </div>
+
+        <form id="feedbackForm">
+          <label class="fb-label">
+            School / Institution name *
+            <input name="school_name" required maxlength="180" placeholder="Enter your school or institution name">
+          </label>
+          <label class="fb-label">
+            Your feedback & experience <span class="fb-optional">(optional)</span>
+            <textarea name="feedback" rows="7" maxlength="1200" placeholder="Tell us about your experience — what you enjoyed, what could be improved, and any suggestions for future events…"></textarea>
+            <small>Max 1200 characters</small>
+          </label>
+          <button class="button button-blue submit-button" type="submit" id="fbSubmitBtn" style="width:100%;justify-content:space-between">Submit feedback <span>↗</span></button>
+          <p class="form-message" id="fbMessage" role="status"></p>
+          <p class="privacy-note" style="margin-top:14px">Your feedback is anonymous beyond the school name and will only be used to improve MPI Expo events.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="index.html"><img src="mpiexpologo.png" alt="MPI Expo Logo" class="brand-logo brand-logo-footer"></a><p>Build. Innovate. Compete.<br>A celebration of young minds and practical technology.</p></div><div><b>EXPLORE</b><a href="index.html#about">About</a><a href="index.html#program">Program</a><a href="index.html#register">Registration</a><a href="index.html#venue">Venue</a></div><div><b>CONTACT</b><a href="tel:9749241125">Phone: 9749241125</a><a href="https://wa.me/9816035604" target="_blank" rel="noopener">WhatsApp: 9816035604</a><a href="https://pi-innovations.com.np" target="_blank" rel="noopener">PI Innovations ↗</a></div></div><div class="footer-bottom"><span>© 2026 MPI Expo · Mechinagar Polytechnic Institute</span><span>Built by students of Mechinagar Polytechnic Institute.</span></div></footer>
+
+  <script>
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("mainNav").classList.toggle("open");
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("fbMessage");
+      const btn = document.getElementById("fbSubmitBtn");
+      msg.className = "form-message";
+      msg.textContent = "";
+
+      const data = new FormData(e.target);
+      const payload = {
+        school_name: data.get("school_name").trim(),
+        feedback: data.get("feedback").trim()
+      };
+
+      if (!payload.school_name) {
+        msg.classList.add("error");
+        msg.textContent = "Please enter your school name.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting…";
+
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        let result = {};
+        try { result = await res.json(); } catch (_) {}
+        if (!res.ok) throw new Error(result.error || "Could not submit feedback.");
+        e.target.reset();
+        msg.classList.add("success");
+        msg.textContent = "Thank you! Your feedback has been submitted.";
+      } catch (err) {
+        msg.classList.add("error");
+        msg.textContent = err.message || "Something went wrong. Please try again.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Submit feedback <span>↗</span>';
+      }
+    });
+  </script>
+</body>
+</html>
