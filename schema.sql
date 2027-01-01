@@ -128,3 +128,19 @@ using (
     where a.user_id = (select auth.uid())
   )
 );
+
+-- Migration: reduce project_registrations to 3 members (drop member4), make member2 required
+alter table public.project_registrations
+  alter column member2_name set not null,
+  alter column member2_class set not null,
+  alter column member3_name drop not null,
+  alter column member3_class drop not null;
+
+alter table public.project_registrations
+  drop column if exists member4_name,
+  drop column if exists member4_class;
+
+-- Migration: make roborace member2 required, keep member3 optional
+alter table public.roborace_registrations
+  alter column race_member2_name set not null,
+  alter column race_member2_class set not null;

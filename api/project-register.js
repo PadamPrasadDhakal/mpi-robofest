@@ -4,8 +4,7 @@ const required = [
   "contact_person", "contact_phone", "contact_email", "institution",
   "project_title", "project_description",
   "member1_name", "member1_class",
-  "member2_name", "member2_class",
-  "member3_name", "member3_class"
+  "member2_name", "member2_class"
 ];
 
 const limits = {
@@ -13,8 +12,7 @@ const limits = {
   project_title: 200, project_description: 600,
   member1_name: 120, member1_class: 50,
   member2_name: 120, member2_class: 50,
-  member3_name: 120, member3_class: 50,
-  member4_name: 120, member4_class: 50
+  member3_name: 120, member3_class: 50
 };
 
 module.exports = async function handler(req, res) {

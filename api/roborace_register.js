@@ -2,7 +2,8 @@ const { createClient } = require("@supabase/supabase-js");
 
 const required = [
   "race_team_name", "race_robot_name", "race_contact_phone", "race_contact_email", "race_institution",
-  "race_member1_name", "race_member1_class"
+  "race_member1_name", "race_member1_class",
+  "race_member2_name", "race_member2_class"
 ];
 
 const limits = {

@@ -88,11 +88,9 @@ projectForm.addEventListener("submit", async (event) => {
     member2_class: data.get("member2_class").trim(),
     member3_name: data.get("member3_name").trim(),
     member3_class: data.get("member3_class").trim(),
-    member4_name: data.get("member4_name").trim(),
-    member4_class: data.get("member4_class").trim(),
   };
 
-  const required = ["contact_person","contact_phone","contact_email","institution","project_title","project_description","member1_name","member1_class","member2_name","member2_class","member3_name","member3_class"];
+  const required = ["contact_person","contact_phone","contact_email","institution","project_title","project_description","member1_name","member1_class","member2_name","member2_class"];
   if (required.some(k => !payload[k])) {
     projectMessage.classList.add("error");
     projectMessage.textContent = "Please complete all required fields.";
@@ -144,7 +142,7 @@ roboraceForm.addEventListener("submit", async (event) => {
     race_member3_class: data.get("race_member3_class").trim(),
   };
 
-  const required = ["race_team_name","race_robot_name","race_contact_phone","race_contact_email","race_institution","race_member1_name","race_member1_class"];
+  const required = ["race_team_name","race_robot_name","race_contact_phone","race_contact_email","race_institution","race_member1_name","race_member1_class","race_member2_name","race_member2_class"];
   if (required.some(k => !payload[k])) {
     raceMessage.classList.add("error");
     raceMessage.textContent = "Please complete all required fields.";
